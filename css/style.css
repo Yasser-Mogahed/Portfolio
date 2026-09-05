@@ -1,4 +1,3 @@
-
 /* ═══════════════════════════════════════
    VARIABLES & RESET
 ═══════════════════════════════════════ */
@@ -472,13 +471,78 @@ nav.scrolled { padding: 10px 48px; border-bottom-color: rgba(0,229,255,0.2); }
 .chip:hover { background:rgba(0,229,255,.14); box-shadow:var(--glow-blue); }
 
 .award-badge {
-  display:inline-flex; align-items:center; gap:8px; padding:6px 16px;
-  background:rgba(255,215,0,.08); border:1px solid rgba(255,215,0,.4);
-  color:var(--gold); font-family:var(--font-mono); font-size:.64rem;
-  letter-spacing:3px; margin-bottom:16px;
-  animation:ab 2.5s ease-in-out infinite;
+  display:inline-flex; align-items:center; gap:8px; padding:7px 18px;
+  background:linear-gradient(120deg, var(--crimson) 0%, #ff7a1a 45%, var(--crimson) 100%);
+  background-size:220% 100%;
+  border:1px solid rgba(255,255,255,.3);
+  color:var(--white); font-family:var(--font-mono); font-size:.64rem; font-weight:700;
+  letter-spacing:3px; margin-bottom:16px; text-shadow:0 1px 2px rgba(0,0,0,.4);
+  box-shadow:0 0 16px rgba(255,30,86,.55), 0 0 34px rgba(255,122,26,.25);
+  animation:ab-shine 3.2s linear infinite;
 }
-@keyframes ab { 0%,100%{box-shadow:0 0 8px rgba(255,215,0,.3)} 50%{box-shadow:var(--glow-gold)} }
+@keyframes ab-shine { 0%{background-position:0% 50%} 100%{background-position:220% 50%} }
+
+/* MISSION FILTER BAR */
+.mf-bar { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px; }
+.mf-btn {
+  font-family:var(--font-mono); font-size:.68rem; letter-spacing:2px; text-transform:uppercase;
+  padding:9px 20px; background:rgba(0,229,255,.03); border:1px solid rgba(0,229,255,.2); color:var(--grey2);
+  cursor:none; transition:all .25s;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+.mf-btn:hover { border-color:var(--neon-blue); color:var(--neon-blue); }
+.mf-btn.active { background:rgba(0,229,255,.14); border-color:var(--neon-blue); color:var(--neon-blue); box-shadow:var(--glow-blue); }
+.pc.mf-hidden { display:none; }
+
+/* MISSION TIER: MAJOR (award / headline technical showcase) */
+.pc.major { border-color:rgba(255,215,0,.28); background:rgba(255,215,0,.025); }
+.pc.major::after { border-color:var(--gold); box-shadow:0 0 10px var(--gold); }
+.pc.major .cbr { border-color:var(--gold); box-shadow:0 0 10px var(--gold); }
+.pc.major:hover { border-color:rgba(255,215,0,.55); box-shadow:0 20px 60px rgba(255,215,0,.08),0 0 30px rgba(0,229,255,.05); }
+.pc.major .pc-title .a { color:var(--gold); }
+.pc.major .pc-idx { color:rgba(255,215,0,.6); }
+.pc.major .dc { border-color:rgba(255,215,0,.15); }
+.pc.major .dc-item { border-color:rgba(255,215,0,.12); }
+.pc.major .dc-item:hover { border-color:rgba(255,215,0,.4); }
+.pc.major .dc-num { color:var(--gold); text-shadow:var(--glow-gold); }
+
+/* MISSION TAG (team size / build ownership) */
+.mission-tag {
+  display:inline-flex; align-items:center; gap:6px; font-family:var(--font-mono); font-size:.6rem;
+  letter-spacing:2px; color:var(--grey2); margin-bottom:16px; text-transform:uppercase;
+}
+.mission-tag::before { content:''; width:6px; height:6px; background:var(--neon-blue); border-radius:50%; box-shadow:0 0 6px var(--neon-blue); flex-shrink:0; }
+.major .mission-tag::before { background:var(--gold); box-shadow:0 0 6px var(--gold); }
+.flagship .mission-tag::before { background:var(--crimson2); box-shadow:0 0 6px var(--crimson2); }
+
+/* MISSION FILE EXPAND (case study) */
+.pc-toggle {
+  display:flex; align-items:center; gap:8px; background:none; border:none;
+  font-family:var(--font-mono); font-size:.68rem; letter-spacing:2px; text-transform:uppercase;
+  color:var(--crimson2); cursor:none; padding:0; margin-bottom:6px; transition:color .2s;
+}
+.pc-toggle:hover { color:var(--crimson); }
+.pc-toggle-arrow { display:inline-block; transition:transform .3s; }
+.pc.open .pc-toggle-arrow { transform:rotate(90deg); }
+.pc-expand { max-height:0; overflow:hidden; transition:max-height .5s ease, opacity .4s ease, margin .4s ease; opacity:0; }
+.pc.open .pc-expand { max-height:700px; opacity:1; margin-bottom:22px; }
+.pc-expand-inner { padding-top:18px; border-top:1px solid rgba(0,229,255,.14); display:grid; gap:14px; }
+.flagship .pc-expand-inner { border-top-color:rgba(255,255,255,.1); }
+.major .pc-expand-inner { border-top-color:rgba(255,215,0,.14); }
+.pc-expand-row { display:grid; grid-template-columns:110px 1fr; gap:14px; }
+.pc-expand-lbl { font-family:var(--font-mono); font-size:.62rem; letter-spacing:2px; color:var(--crimson2); text-transform:uppercase; padding-top:2px; }
+.major .pc-expand-lbl { color:var(--gold); }
+.pc-expand-txt { font-family:var(--font-data); font-size:.9rem; color:var(--grey2); line-height:1.65; }
+@media(max-width:600px){ .pc-expand-row{grid-template-columns:1fr} }
+
+/* TOOL / TECH ICONS (skills + mission tech chips) */
+.badge-ico, .chip-ico {
+  width:14px; height:14px; object-fit:contain; vertical-align:-2.5px; margin-right:7px;
+  transition:transform .2s ease; display:inline-block;
+}
+.badge:hover .badge-ico, .chip:hover .chip-ico { transform:scale(1.18); }
+.bb .badge-ico, .chip .chip-ico { filter:drop-shadow(0 0 3px rgba(0,229,255,.6)); }
+.br .badge-ico { filter:drop-shadow(0 0 3px rgba(255,30,86,.6)); }
 
 .cl {
   display:inline-flex; align-items:center; gap:10px; padding:10px 24px;
@@ -608,3 +672,8 @@ footer span { color:var(--crimson2); }
   .hero-ctas{flex-direction:column;align-items:center}
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .pc, .sc, .mf-btn, .pc-expand, .badge-ico, .chip-ico { transition:none !important; }
+  .loader-scanline, .status-dot, .aura-ring, .hex-svg, .hex-svg2, .hex-scan,
+  .award-badge, .pri-badge, .cv-btn-ico, .cb.wa .cb-lbl { animation:none !important; }
+}

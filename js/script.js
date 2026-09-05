@@ -156,6 +156,73 @@ track.addEventListener('mouseleave', () => down = false);
 track.addEventListener('mouseup', () => down = false);
 track.addEventListener('mousemove', e => { if (!down) return; e.preventDefault(); track.scrollLeft = sl - (e.pageX - track.offsetLeft - sx) * 1.5; });
 
+/* ═══ TOOL ICONS (skills badges + mission tech chips) ═══ */
+(function () {
+  // Simple Icons slugs — only tools/languages/platforms with a real logo get one.
+  // Concepts (EDA, Feature Engineering, DAX, Star Schema, etc.) intentionally stay text-only.
+  const ICONS = {
+    'Python': 'python', 'R': 'r', 'C++': 'cplusplus',
+    'Docker': 'docker', 'Git': 'git', 'GitHub Actions': 'githubactions',
+    'Azure Cloud': 'microsoftazure', 'Azure SQL': 'microsoftazure', 'Azure Blob Storage': 'microsoftazure',
+    'FastAPI': 'fastapi', 'Flask': 'flask',
+    'PostgreSQL': 'postgresql', 'SQL': 'microsoftsqlserver', 'T-SQL': 'microsoftsqlserver',
+    'HTML5 / CSS3 / JS': 'html5', 'HTML/CSS/JS': 'html5',
+    'Jupyter Notebook': 'jupyter', 'VS Code': 'visualstudiocode',
+    'Power BI': 'powerbi', 'Excel / Power Query': 'microsoftexcel', 'Tableau': 'tableau', 'R Shiny': 'r',
+    'Plotly': 'plotly', 'Matplotlib': 'matplotlib',
+    'Scikit-Learn': 'scikitlearn', 'Pandas': 'pandas', 'NumPy': 'numpy',
+    'MLflow': 'mlflow', 'Streamlit': 'streamlit',
+  };
+  const NEON = '00E5FF', CRIMSON = 'ff5080';
+
+  function addIcon(el, colorHex) {
+    const label = el.textContent.trim();
+    const slug = ICONS[label];
+    if (!slug || el.querySelector('.badge-ico,.chip-ico')) return;
+    const img = document.createElement('img');
+    img.src = `https://cdn.simpleicons.org/${slug}/${colorHex}`;
+    img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+    img.className = el.classList.contains('chip') ? 'chip-ico' : 'badge-ico';
+    // Graceful degradation: if the CDN icon 404s, silently drop it — label stays visible.
+    img.onerror = () => img.remove();
+    el.prepend(img);
+  }
+
+  document.querySelectorAll('.badge.bb').forEach(el => addIcon(el, NEON));
+  document.querySelectorAll('.badge.br').forEach(el => addIcon(el, CRIMSON));
+  document.querySelectorAll('.tc .chip').forEach(el => addIcon(el, NEON));
+})();
+
+/* ═══ MISSION LOG FILTER BAR ═══ */
+(function () {
+  const btns = document.querySelectorAll('.mf-btn');
+  const cards = document.querySelectorAll('.pc[data-type]');
+  if (!btns.length) return;
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(card => {
+        const match = f === 'all' || card.dataset.type.split(' ').includes(f);
+        card.classList.toggle('mf-hidden', !match);
+      });
+    });
+  });
+})();
+
+/* ═══ MISSION FILE EXPAND (case study accordion) ═══ */
+(function () {
+  document.querySelectorAll('.pc-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.pc');
+      const open = card.classList.toggle('open');
+      btn.firstElementChild.textContent = open ? '▾' : '▸';
+      btn.lastChild.textContent = open ? ' CLOSE MISSION FILE' : ' PULL MISSION FILE';
+    });
+  });
+})();
+
 /* ═══ PARALLAX HERO BG ═══ */
 const heroBgText = document.querySelector('.hero-bg-text');
 window.addEventListener('scroll', () => {

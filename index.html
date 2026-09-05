@@ -170,7 +170,7 @@
       <div class="sc-name">DATA SCIENCE & ML</div>
       <div class="badges">
         <span class="badge bb">Python</span><span class="badge bb">Scikit-Learn</span><span class="badge bb">XGBoost</span>
-        <span class="badge bb">Random Forest</span><span class="badge bb">ElasticNet</span><span class="badge bb">EDA</span>
+        <span class="badge bb">Random Forest</span><span class="badge bb">ElasticNet</span><span class="badge bb">Cross-Validation</span>
         <span class="badge bb">Feature Engineering</span><span class="badge bb">Optuna</span><span class="badge bb">GridSearchCV</span>
         <span class="badge bb">NLP / TF-IDF</span><span class="badge bb">Sentiment Analysis</span><span class="badge bb">K-Means / RFM</span>
         <span class="badge bb">A/B Testing</span><span class="badge bb">MLflow</span><span class="badge bb">Streamlit</span>
@@ -182,7 +182,7 @@
       <div class="sc-name">BUSINESS INTELLIGENCE</div>
       <div class="badges">
         <span class="badge br">Power BI</span><span class="badge br">Advanced DAX</span><span class="badge br">Star Schema</span>
-        <span class="badge br">Data Modeling</span><span class="badge br">Drill-Through</span><span class="badge br">KPI Design</span>
+        <span class="badge br">Data Modeling</span><span class="badge br">Drill-Through</span><span class="badge br">R Shiny</span>
         <span class="badge br">Plotly</span><span class="badge br">Seaborn</span><span class="badge br">Matplotlib</span>
         <span class="badge br">Excel / Power Query</span><span class="badge br">Tableau</span>
       </div>
@@ -193,8 +193,8 @@
       <div class="sc-name">ENGINEERING & TOOLS</div>
       <div class="badges">
         <span class="badge bb">FastAPI</span><span class="badge bb">Docker</span><span class="badge bb">Azure Cloud</span>
-        <span class="badge bb">ETL Pipelines</span><span class="badge bb">Medallion Architecture</span><span class="badge bb">T-SQL</span>
-        <span class="badge bb">Git / GitHub Actions</span><span class="badge bb">CI/CD</span><span class="badge bb">REST APIs</span>
+        <span class="badge bb">Azure Blob Storage</span><span class="badge bb">ETL Pipelines</span><span class="badge bb">Medallion Architecture</span><span class="badge bb">T-SQL</span>
+        <span class="badge bb">Git</span><span class="badge bb">GitHub Actions</span>
         <span class="badge bb">HTML5 / CSS3 / JS</span><span class="badge bb">Flask</span>
       </div>
     </div>
@@ -251,10 +251,18 @@
     <h2 class="sh-title">MISSION <span class="r">LOGS</span></h2>
     <div class="sh-line"></div>
   </div>
+
+  <div class="mf-bar reveal">
+    <button class="mf-btn active" data-filter="all">All Missions</button>
+    <button class="mf-btn" data-filter="ml">Machine Learning</button>
+    <button class="mf-btn" data-filter="bi">Business Intelligence</button>
+    <button class="mf-btn" data-filter="fullstack">Full-Stack</button>
+  </div>
+
   <div class="proj-grid">
 
     <!-- FLAGSHIP: OLIST -->
-    <div class="pc flagship reveal">
+    <div class="pc flagship reveal" data-type="ml bi fullstack">
       <div class="cbr"></div>
       <div class="pri-badge"><div class="pri-dot"></div>HIGH PRIORITY // CLASSIFIED</div>
       <div class="pc-idx">// MISSION FILE :: FLAGSHIP-001 //</div>
@@ -271,71 +279,162 @@
         <div class="feat"><span class="feat-title">🌐 Full-Stack API</span><div class="feat-text">FastAPI REST inference · Docker containerized · Azure hosted</div></div>
       </div>
       <div class="tc"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Azure SQL</span><span class="chip">Power BI</span><span class="chip">MLflow</span><span class="chip">Docker</span><span class="chip">T-SQL</span><span class="chip">XGBoost</span><span class="chip">TF-IDF</span><span class="chip">K-Means</span><span class="chip">Optuna</span><span class="chip">HTML/CSS/JS</span></div>
+      <span class="mission-tag">Team of 7 · Sole Full-Stack Developer</span>
+      <button class="pc-toggle" type="button"><span class="pc-toggle-arrow">▸</span> PULL MISSION FILE</button>
+      <div class="pc-expand">
+        <div class="pc-expand-inner">
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Problem</span><span class="pc-expand-txt">Olist's ~100K orders across 9 relational tables had no unified layer connecting customer sentiment, RFM value, and operational reporting for stakeholders.</span></div>
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Approach</span><span class="pc-expand-txt">Architected the data layer, directed an Optuna-tuned NLP sentiment classifier and K-Means RFM segmentation, then shipped 4 BI dashboards plus a Dockerized FastAPI inference service on Azure.</span></div>
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Result</span><span class="pc-expand-txt">5 actionable customer personas informing targeted business strategy, with sub-second sentiment prediction response time in production.</span></div>
+        </div>
+      </div>
       <a href="https://github.com/Yasser-Mogahed/Olist_Data_Department" target="_blank" class="cl">⟶ ACCESS MISSION REPOSITORY</a>
     </div>
 
 <!-- DATATHON -->
-    <div class="pc reveal d2">
+    <div class="pc major reveal d2" data-type="ml fullstack">
       <div class="cbr"></div>
       <div class="award-badge">🏆 1ST PLACE — DATATHON COMPETITION</div>
       <div class="pc-idx">// MISSION FILE :: OPS-005 //</div>
       <h3 class="pc-title">BANK ANALYTICS<br><span class="a">DATATHON — 1ST PLACE</span></h3>
       <p class="pc-desc">Led a <strong>4-member team to 1st place</strong> in a college-level Bank Analytics Datathon competition. Served as team leader and <strong>sole full-stack developer</strong> — independently designed and built the entire competition website from scratch. Conducted end-to-end banking data analysis including <strong>customer segmentation, churn prediction,</strong> and KPI visualization under competition conditions.</p>
+      <div class="dc">
+        <div class="dc-item"><span class="dc-num">1st</span><span class="dc-lbl">Out of All Teams</span></div>
+        <div class="dc-item"><span class="dc-num">4</span><span class="dc-lbl">Team Members Led</span></div>
+        <div class="dc-item"><span class="dc-num">Solo</span><span class="dc-lbl">Full-Stack Build</span></div>
+      </div>
       <div class="tc"><span class="chip">Python</span><span class="chip">HTML/CSS/JS</span><span class="chip">Churn Prediction</span><span class="chip">Customer Segmentation</span><span class="chip">EDA</span></div>
+      <span class="mission-tag">Team of 4 · Sole Full-Stack Developer</span>
+      <button class="pc-toggle" type="button"><span class="pc-toggle-arrow">▸</span> PULL MISSION FILE</button>
+      <div class="pc-expand">
+        <div class="pc-expand-inner">
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Problem</span><span class="pc-expand-txt">Analyze a full banking dataset — segmentation, churn, KPIs — and present it through a live, judged competition website, built from zero under a hard deadline.</span></div>
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Approach</span><span class="pc-expand-txt">Led the 4-person team and independently designed and built the entire competition site while directing the churn-prediction and segmentation analysis underneath it.</span></div>
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Result</span><span class="pc-expand-txt">1st place out of every competing team in the Data Science track.</span></div>
+        </div>
+      </div>
       <a href="https://github.com/Yasser-Mogahed/El_Farghaly_Bros." target="_blank" class="cl">⟶ VIEW SOURCE CODE</a>
     </div>
 
 <!-- METRO FLEET -->
-    <div class="pc reveal d1">
+    <div class="pc major reveal d1" data-type="ml bi">
       <div class="cbr"></div>
       <div class="pc-idx">// MISSION FILE :: OPS-007 //</div>
       <h3 class="pc-title">NYC USED CAR MARKET<br><span class="a">"METRO FLEET" — R SHINY DASHBOARD</span></h3>
       <p class="pc-desc">Served as <strong>Team Lead</strong> on a 4-member university capstone, owning the end-to-end design and development of "Metro Fleet" — a production-grade R Shiny dashboard analyzing <strong>174,858 raw NYC used-car listings</strong>. Built a fully custom visual identity (checker-cab yellow, MTA subway colors, hand-authored SVG traffic and skyline) with zero external image assets, capped by a self-validating <strong>AI Price Predictor</strong> that retrains and reports its own out-of-bag accuracy on every launch.</p>
+      <div class="dc">
+        <div class="dc-item"><span class="dc-num">174,858</span><span class="dc-lbl">Listings Analyzed</span></div>
+        <div class="dc-item"><span class="dc-num">93.1%</span><span class="dc-lbl">R² Variance Explained</span></div>
+        <div class="dc-item"><span class="dc-num">~$3,116</span><span class="dc-lbl">MAE</span></div>
+      </div>
       <div class="tc"><span class="chip">R</span><span class="chip">Shiny</span><span class="chip">Random Forest</span><span class="chip">Plotly</span><span class="chip">tidyverse</span><span class="chip">MICE</span><span class="chip">ggplot2</span><span class="chip">bslib</span></div>
+      <span class="mission-tag">Team of 4 · Team Lead</span>
+      <button class="pc-toggle" type="button"><span class="pc-toggle-arrow">▸</span> PULL MISSION FILE</button>
+      <div class="pc-expand">
+        <div class="pc-expand-inner">
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Problem</span><span class="pc-expand-txt">174,858 raw NYC used-car listings needed cleaning and a genuinely usable pricing tool, not just a static report.</span></div>
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Approach</span><span class="pc-expand-txt">Built a fully custom R Shiny dashboard from scratch — hand-authored SVG visual identity, zero external image assets — engineered 31 features and tuned a Random Forest regressor.</span></div>
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Result</span><span class="pc-expand-txt">93.1% R² (MAE ≈ $3,116) with a self-validating AI Price Predictor that reports live out-of-bag accuracy on every launch.</span></div>
+        </div>
+      </div>
       <a href="https://github.com/Yasser-Mogahed/R_New_York_Car_Project" target="_blank" class="cl">⟶ VIEW SOURCE CODE</a>
     </div>
 
     <!-- PEOPLE INTELLIGENCE -->
-    <div class="pc reveal d1">
+    <div class="pc reveal d1" data-type="bi">
       <div class="cbr"></div>
       <div class="pc-idx">// MISSION FILE :: OPS-008 //</div>
       <h3 class="pc-title">PEOPLE INTELLIGENCE<br><span class="a">HR ATTRITION ANALYTICS — POWER BI</span></h3>
       <p class="pc-desc">Solo-designed and built an end-to-end HR analytics product on the IBM HR Analytics Employee Attrition dataset (<strong>1,470 employee records</strong>) — not a KPI dump, but a narrative-driven report with an editorial landing page and three purpose-built analytical pages answering <strong>who is leaving, why, and whether pay is fair on the way out</strong>. Engineered a clean star schema data model and two custom risk-mapping scatter visuals to surface patterns a standard bar chart never would.</p>
+      <div class="dc">
+        <div class="dc-item"><span class="dc-num">1,470</span><span class="dc-lbl">Employee Records</span></div>
+        <div class="dc-item"><span class="dc-num">39.76%</span><span class="dc-lbl">Sales Rep Attrition</span></div>
+        <div class="dc-item"><span class="dc-num">$2.05K</span><span class="dc-lbl">Leaver Pay Gap</span></div>
+      </div>
       <div class="tc"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Star Schema</span><span class="chip">Data Modeling</span><span class="chip">Power Query</span><span class="chip">UX/UI Design</span></div>
+      <span class="mission-tag">Solo Project</span>
+      <button class="pc-toggle" type="button"><span class="pc-toggle-arrow">▸</span> PULL MISSION FILE</button>
+      <div class="pc-expand">
+        <div class="pc-expand-inner">
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Problem</span><span class="pc-expand-txt">Standard attrition dashboards show what's happening but rarely why, or whether departing staff are being paid fairly on the way out.</span></div>
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Approach</span><span class="pc-expand-txt">Engineered a star-schema data model and two custom risk-mapping scatter visuals across a three-page, narrative-driven Power BI report.</span></div>
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Result</span><span class="pc-expand-txt">Surfaced a 39.76% attrition rate among Sales Representatives and a $2.05K income gap between leavers and stayers.</span></div>
+        </div>
+      </div>
       <a href="https://github.com/Yasser-Mogahed/HR-Attrition_BI-Analytics" target="_blank" class="cl">⟶ VIEW SOURCE CODE</a>
     </div>
 
     <!-- CAR RESALE -->
-    <div class="pc reveal d1">
+    <div class="pc reveal d1" data-type="ml">
       <div class="cbr"></div>
       <div class="pc-idx">// MISSION FILE :: OPS-002 //</div>
       <h3 class="pc-title">CAR RESALE PRICE<br><span class="a">PREDICTION & MARKET INTEL</span></h3>
       <p class="pc-desc">Led a <strong>5-person team</strong> to design and deliver a production-ready vehicle price prediction system trained on <strong>16,733 real-world car listings</strong>. Applied feature engineering (10+ features), Box-Cox transformation, and hyperparameter tuning — achieving <strong>R² of 0.8244</strong> with Random Forest (+22.6% improvement over ElasticNet baseline). Deployed a <strong>3-page Streamlit dashboard</strong> with a real-time AI Price Predictor.</p>
+      <div class="dc">
+        <div class="dc-item"><span class="dc-num">16,733</span><span class="dc-lbl">Car Listings</span></div>
+        <div class="dc-item"><span class="dc-num">0.8244</span><span class="dc-lbl">R² Score</span></div>
+        <div class="dc-item"><span class="dc-num">+22.6%</span><span class="dc-lbl">vs. Baseline</span></div>
+      </div>
       <div class="tc"><span class="chip">Python</span><span class="chip">Scikit-Learn</span><span class="chip">Random Forest</span><span class="chip">ElasticNet</span><span class="chip">Streamlit</span><span class="chip">Feature Engineering</span></div>
+      <span class="mission-tag">Team of 5 · Team Lead</span>
+      <button class="pc-toggle" type="button"><span class="pc-toggle-arrow">▸</span> PULL MISSION FILE</button>
+      <div class="pc-expand">
+        <div class="pc-expand-inner">
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Problem</span><span class="pc-expand-txt">Car resale valuation without a systematic, tunable model is mostly guesswork for buyers and sellers alike.</span></div>
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Approach</span><span class="pc-expand-txt">Engineered 10+ features, applied a Box-Cox transformation, and tuned a Random Forest regressor against an ElasticNet baseline.</span></div>
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Result</span><span class="pc-expand-txt">R² of 0.8244 (+22.6% over baseline), deployed as a 3-page Streamlit dashboard with confidence-ranged live predictions.</span></div>
+        </div>
+      </div>
       <a href="https://github.com/Yasser-Mogahed/Car_Sales_Regression_Analysis" target="_blank" class="cl">⟶ VIEW SOURCE CODE</a>
     </div>
 
     <!-- MAVEN MARKET -->
-    <div class="pc reveal d1">
+    <div class="pc reveal d1" data-type="bi">
       <div class="cbr"></div>
       <div class="pc-idx">// MISSION FILE :: OPS-004 //</div>
       <h3 class="pc-title">MAVEN MARKET<br><span class="a">BI INTELLIGENCE REPORT</span></h3>
       <p class="pc-desc">Engineered a <strong>3-page Power BI KPI dashboard</strong> with 8+ custom DAX measures, drill-through navigation, and dynamic slicers for a multi-national retail chain spanning <strong>5+ countries and 3 product categories</strong>. Identified the 3 highest-impact root causes of missed revenue targets — reducing ad-hoc reporting requests by <strong>50%</strong> and saving ~10 analyst hours per month.</p>
+      <div class="dc">
+        <div class="dc-item"><span class="dc-num">5+</span><span class="dc-lbl">Countries Covered</span></div>
+        <div class="dc-item"><span class="dc-num">8+</span><span class="dc-lbl">Custom DAX Measures</span></div>
+        <div class="dc-item"><span class="dc-num">-50%</span><span class="dc-lbl">Ad-Hoc Requests</span></div>
+      </div>
       <div class="tc"><span class="chip">Power BI</span><span class="chip">Advanced DAX</span><span class="chip">Data Modeling</span><span class="chip">Star Schema</span><span class="chip">Drill-Through</span></div>
+      <span class="mission-tag">Solo Project</span>
+      <button class="pc-toggle" type="button"><span class="pc-toggle-arrow">▸</span> PULL MISSION FILE</button>
+      <div class="pc-expand">
+        <div class="pc-expand-inner">
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Problem</span><span class="pc-expand-txt">A multi-national retail chain's C-suite was buried in ad-hoc reporting requests instead of getting self-service answers.</span></div>
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Approach</span><span class="pc-expand-txt">Built a 3-page Power BI report with 8+ custom DAX measures and drill-through navigation across 5+ countries and 3 product categories.</span></div>
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Result</span><span class="pc-expand-txt">Identified the 3 root causes behind missed revenue targets — cutting ad-hoc requests by 50% and saving ~10 analyst hours a month.</span></div>
+        </div>
+      </div>
       <a href="https://github.com/Yasser-Mogahed/AMIT_Maven_Market" target="_blank" class="cl">⟶ VIEW SOURCE CODE</a>
     </div>
 
     <!-- MSC ML PROJECT -->
-    <div class="pc reveal d2">
+    <div class="pc reveal d2" data-type="ml">
       <div class="cbr"></div>
       <div class="pc-idx">// MISSION FILE :: OPS-006 //</div>
       <h3 class="pc-title">MSC GRADUATION<br><span class="a">ML PROJECT — PERFECT SCORE</span></h3>
       <p class="pc-desc">Independently designed and delivered a <strong>complete end-to-end ML project</strong> as the solo capstone for the Microsoft Student Club Data Science program — officially graduating with a <strong>perfect mark</strong>. Applied supervised learning, classification, regression, and model evaluation (Accuracy, RMSE, ROC/AUC) with structured data preprocessing and cross-validation strategies.</p>
+      <div class="dc">
+        <div class="dc-item"><span class="dc-num">100%</span><span class="dc-lbl">Program Score</span></div>
+        <div class="dc-item"><span class="dc-num">Solo</span><span class="dc-lbl">End-to-End Build</span></div>
+        <div class="dc-item"><span class="dc-num">3</span><span class="dc-lbl">Eval Metrics</span></div>
+      </div>
       <div class="tc"><span class="chip">Python</span><span class="chip">Scikit-Learn</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Cross-Validation</span><span class="chip">ROC/AUC</span></div>
+      <span class="mission-tag">Solo Project</span>
+      <button class="pc-toggle" type="button"><span class="pc-toggle-arrow">▸</span> PULL MISSION FILE</button>
+      <div class="pc-expand">
+        <div class="pc-expand-inner">
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Problem</span><span class="pc-expand-txt">Demonstrate mastery of the complete ML lifecycle solo, under formal program assessment.</span></div>
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Approach</span><span class="pc-expand-txt">Structured preprocessing and feature engineering, then classification and regression modeling evaluated with cross-validation on Accuracy, RMSE, and ROC/AUC.</span></div>
+          <div class="pc-expand-row"><span class="pc-expand-lbl">Result</span><span class="pc-expand-txt">Graduated with a perfect score on every evaluated criterion in the program.</span></div>
+        </div>
+      </div>
       <a href="https://github.com/Yasser-Mogahed/MSC-ML-Project" target="_blank" class="cl">⟶ VIEW SOURCE CODE</a>
     </div>
-
-    
 
   </div>
 </section>
