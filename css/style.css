@@ -1,3 +1,4 @@
+
 /* ═══════════════════════════════════════
    VARIABLES & RESET
 ═══════════════════════════════════════ */
@@ -677,3 +678,20 @@ footer span { color:var(--crimson2); }
   .loader-scanline, .status-dot, .aura-ring, .hex-svg, .hex-svg2, .hex-scan,
   .award-badge, .pri-badge, .cv-btn-ico, .cb.wa .cb-lbl { animation:none !important; }
 }
+
+
+/* FEATURED ROLE (GDG) */
+.exp-feature { border-color:rgba(66,133,244,.35); background:linear-gradient(135deg,rgba(66,133,244,.07),rgba(0,229,255,.03) 60%,transparent); }
+.exp-feature::after { background:linear-gradient(to bottom,#4285F4,#34A853,#FBBC04,#EA4335); }
+.exp-feature:hover { border-color:rgba(66,133,244,.6); box-shadow:0 0 50px rgba(66,133,244,.12); }
+.exp-feature-grid { display:grid; grid-template-columns:260px 1fr; gap:32px; align-items:center; }
+.exp-poster { position:relative; display:block; overflow:hidden; border:1px solid rgba(66,133,244,.4); box-shadow:0 0 30px rgba(66,133,244,.2); clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px)); }
+.exp-poster img { width:100%; display:block; transition:transform .6s ease, filter .4s; filter:saturate(1.05); }
+.exp-poster:hover img { transform:scale(1.05); }
+.exp-poster-tag { position:absolute; left:0; right:0; bottom:0; padding:8px 10px; text-align:center; font-family:var(--font-mono); font-size:.56rem; letter-spacing:2px; color:#fff; background:linear-gradient(transparent,rgba(0,0,0,.85)); }
+.exp-new { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:.62rem; letter-spacing:3px; color:#fff; background:linear-gradient(120deg,#4285F4,#1a56c4); padding:5px 14px; margin-bottom:14px; box-shadow:0 0 16px rgba(66,133,244,.5); }
+.exp-new-dot { width:6px; height:6px; border-radius:50%; background:#34A853; box-shadow:0 0 8px #34A853; animation:ab-shine 1.6s ease-in-out infinite alternate; }
+.exp-role-sub { display:block; font-family:var(--font-mono); font-size:.72rem; letter-spacing:3px; color:var(--grey2); font-weight:400; margin-top:4px; }
+.exp-feature .cl { margin-top:18px; border-color:#4285F4; color:#8ab4f8; }
+.exp-feature .cl:hover { color:#fff; }
+@media(max-width:760px){ .exp-feature-grid{grid-template-columns:1fr} .exp-poster{max-width:260px;margin:0 auto} }
